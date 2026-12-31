@@ -101,7 +101,7 @@ flowchart TD
 
 ## 🔮 Future improvements
 
-- **Instant notification clearing.** When you open an alert, the hub shows where it came from (app, group and channel, or mailbox) and clears the unread badge in the original app.
-  - Telegram: possible by marking the chat or mention as read.
-  - Outlook: possible by marking the email as read, which needs `Mail.ReadWrite` permission.
-  - Discord: a bot can't clear the unread badge on your personal account, so the hub would link you to the message instead.
+- **Mute unknown senders.** When a message comes from someone you don't know, the alert shows who sent it, where it came from and a **Mute** button. One tap stops the hub's notifications from that sender immediately.
+  - It works for Telegram, Discord and email, using a muted-senders list stored in SQLite.
+  - It doesn't block the sender in the original app, which may still notify you itself.
+  - You can unmute them later.
