@@ -1,12 +1,12 @@
 # 📡 Personal-unified-notification-and-intelligence-hub
 
-**One place that watches your channels, catches every attempt to reach you, and tells you what matters.**
+**See who is trying to reach you and what needs your attention, all in one place.**
 
 ![Status](https://img.shields.io/badge/status-planning-orange)
 ![AI](https://img.shields.io/badge/AI-Bonsai%202%20(local)-blue)
 ![Cost](https://img.shields.io/badge/cost-free-brightgreen)
 
-> A free filter and alert layer between you and everything coming in, powered by a local agent running on [PrismML's](https://prismml.com) Bonsai 2.
+> A free tool that filters your incoming messages and alerts you, powered by a local agent running on [PrismML's](https://prismml.com) Bonsai 2.
 
 ---
 
@@ -14,7 +14,7 @@
 
 | Feature | What it does |
 |---|---|
-| 🔔 **Mentions** | Catches your username, `@anyone`, `@everyone` and `@here`, and replies to your messages, then shows the group and channel |
+| 🔔 **Mentions** | Alerts you to your username, `@anyone`, `@everyone`, `@here` and replies to your messages, with the group and channel |
 | 📬 **Email** | Collects Outlook mail, including LinkedIn notification emails |
 | 🧠 **Highlights** | Pulls out the sender, action needed, deadline and priority |
 | 🔒 **Local AI** | Bonsai 2 runs on your own hardware, with no AI API costs |
@@ -22,11 +22,11 @@
 ## ⚙️ How it works
 
 1. **Listen.** Connectors wait for new Telegram messages, Discord messages and emails.
-2. **Filter.** Group chatter is ignored unless it mentions you or replies to your message. Every match and every email goes through.
+2. **Filter.** Group chatter is ignored unless it mentions you or replies to your message. Matching messages and all emails move on.
 3. **Alert.** Mentions and replies are sent to you straight away, so a slow or failed AI step can't hide them.
 4. **Analyze.** The local agent asks Bonsai 2 for the sender, action, deadline and priority.
 5. **Store.** Results are saved in a local database.
-6. **Notify.** High-priority emails alert you now. The rest wait for a daily digest.
+6. **Notify.** High-priority and unprocessed items are sent right away. The rest go into a daily digest.
 
 ## 🔀 UML activity diagram
 
@@ -37,11 +37,11 @@ flowchart TD
     Fork --> DC([Listen to Discord])
     Fork --> EM([Check Outlook inbox])
 
-    TG --> Join[" "]:::bar
-    DC --> Join
-    EM --> Join
+    TG --> Merge{" "}
+    DC --> Merge
+    EM --> Merge
 
-    Join --> New([Receive new item])
+    Merge --> New([Receive new item])
     New --> Type{Email?}
 
     Type -- No --> Mention{"Mentions me or replies to my message?"}
@@ -74,7 +74,7 @@ flowchart TD
 
 | Part | Tool | Notes |
 |---|---|---|
-| Language | Python | Connects all the parts |
+| Language | Python | Connects everything |
 | AI model | Bonsai 2 | Start with a small size and move up if your hardware allows |
 | Model server | PrismML's `llama.cpp` fork | Local API, by default at `http://localhost:8080/v1` |
 | Telegram | Telethon | Reads your groups through your own account |
@@ -85,7 +85,7 @@ flowchart TD
 
 ## ⚠️ Good to know
 
-- **Replies** are detected by checking whether the message being replied to is yours, so they count even without an `@` mention.
+- **Replies** are detected by checking whether the message being replied to is yours, so you get an alert even without an `@` mention.
 - **LinkedIn** is covered through the notification emails it sends to your Outlook inbox. This project doesn't read LinkedIn directly.
 - **Discord** coverage is limited to servers where the bot is allowed. Automating your personal account breaks Discord's rules.
 - **Privacy:** AI processing stays on your machine, but alerts sent through Telegram pass through Telegram's servers.
@@ -98,3 +98,10 @@ flowchart TD
 - [ ] Outlook email collection
 - [ ] Discord connector
 - [ ] Daily digest
+
+## 🔮 Future improvements
+
+- **Instant notification clearing.** When you open an alert, the hub shows where it came from (app, group and channel, or mailbox) and clears the unread badge in the original app.
+  - Telegram: possible by marking the chat or mention as read.
+  - Outlook: possible by marking the email as read, which needs `Mail.ReadWrite` permission.
+  - Discord: a bot can't clear the unread badge on your personal account, so the hub would link you to the message instead.
