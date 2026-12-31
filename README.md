@@ -101,7 +101,13 @@ flowchart TD
 
 ## 🔮 Future improvements
 
-- **Mute unknown senders.** When a message comes from someone you don't know, the alert shows who sent it, where it came from and a **Mute** button. One tap stops the hub's notifications from that sender immediately.
-  - It works for Telegram, Discord and email, using a muted-senders list stored in SQLite.
-  - It doesn't block the sender in the original app, which may still notify you itself.
-  - You can unmute them later.
+- **Mute from a local web page.** A page running on your own computer (for example FastAPI at `http://localhost:8000`) shows who sent each message and where it came from, with a **Mute** button for people you don't know. One click hides them in the hub and, where the app allows it, mutes them there too.
+
+| App | What Mute does in the original app |
+|---|---|
+| Gmail (needs a Gmail connector) | Creates a filter so new emails skip the inbox and are marked as read |
+| Outlook | Creates an inbox rule that moves their mail and marks it as read |
+| Telegram | Mutes that person's chat. Shared groups keep their own settings |
+| Discord | Not possible with a bot. The page links you there to mute them yourself |
+
+Muting applies to messages that arrive after you click, and you can undo it. For shared addresses such as LinkedIn notifications, mute by name in the hub only, so other people's messages still reach you.
