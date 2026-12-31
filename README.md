@@ -32,7 +32,7 @@
 
 ```mermaid
 flowchart TD
-    Start(( )):::start --> Fork[" "]:::bar
+    Start(("Start")):::dot --> Fork[" "]:::bar
     Fork --> TG([Listen to Telegram])
     Fork --> DC([Listen to Discord])
     Fork --> EM([Check Outlook inbox])
@@ -60,12 +60,12 @@ flowchart TD
     Priority -- Yes --> Now([Send summary now])
     Priority -- No --> Digest([Add to daily digest])
 
-    Ignore --> Stop(((" "))):::start
+    Ignore --> Stop((("End"))):::dot
     Now --> Stop
     Digest --> Stop
 
-    classDef start fill:#222,stroke:#888
-    classDef bar fill:#222,stroke:#888,min-width:200px
+    classDef dot fill:#222,stroke:#888,color:#fff
+    classDef bar fill:#222,stroke:#888
 ```
 
 *The diagram shows the path of one incoming item. The listeners keep running.*
