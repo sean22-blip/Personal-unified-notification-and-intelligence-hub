@@ -14,7 +14,7 @@
 
 | Feature | What it does |
 |---|---|
-| 🔔 **Mentions** | Catches your username, `@anyone`, `@everyone` and `@here`, and shows the group and channel it came from |
+| 🔔 **Mentions** | Catches your username, `@anyone`, `@everyone` and `@here`, and forwards of your messages, then shows the group and channel |
 | 📬 **Email** | Collects Outlook mail, including LinkedIn notification emails |
 | 🧠 **Highlights** | Pulls out the sender, action needed, deadline and priority |
 | 🔒 **Local AI** | Bonsai 2 runs on your own hardware, with no AI API costs |
@@ -22,8 +22,8 @@
 ## ⚙️ How it works
 
 1. **Listen.** Connectors wait for new Telegram messages, Discord messages and emails.
-2. **Filter.** Group chatter without a mention is ignored. Every mention and every email goes through.
-3. **Alert.** Mentions are sent to you straight away, so a slow or failed AI step can't hide them.
+2. **Filter.** Group chatter is ignored unless it mentions you or forwards your message. Every match and every email goes through.
+3. **Alert.** Mentions and forwards are sent to you straight away, so a slow or failed AI step can't hide them.
 4. **Analyze.** The local agent asks Bonsai 2 for the sender, action, deadline and priority.
 5. **Store.** Results are saved in a local database.
 6. **Notify.** High-priority emails alert you now. The rest wait for a daily digest.
@@ -44,7 +44,7 @@ flowchart TD
     Join --> New([Receive new item])
     New --> Type{Email?}
 
-    Type -- No --> Mention{Mentions me?}
+    Type -- No --> Mention{"Mentions me or forwards my message?"}
     Mention -- No --> Ignore([Ignore])
     Mention -- Yes --> Instant([Send instant alert with channel name])
 
@@ -85,6 +85,7 @@ flowchart TD
 
 ## ⚠️ Good to know
 
+- **Forwards** are detected on Telegram when the message still links to your account, so your forwarding privacy setting matters. Discord forwards may not identify the original author.
 - **LinkedIn** is covered through the notification emails it sends to your Outlook inbox. This project doesn't read LinkedIn directly.
 - **Discord** coverage is limited to servers where the bot is allowed. Automating your personal account breaks Discord's rules.
 - **Privacy:** AI processing stays on your machine, but alerts sent through Telegram pass through Telegram's servers.
@@ -93,7 +94,7 @@ flowchart TD
 ## 🗺️ Roadmap
 
 - [ ] Run Bonsai 2 locally and test the summary prompt
-- [ ] Telegram mention alerts
+- [ ] Telegram mention and forward alerts
 - [ ] Outlook email collection
 - [ ] Discord connector
 - [ ] Daily digest
