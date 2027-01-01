@@ -1,0 +1,9 @@
+.env
+.git
+tests
+autostart
+**/__pycache__
+README.md
+.env.*
+!.env.example
+*.log

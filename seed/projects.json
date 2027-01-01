@@ -1,0 +1,11 @@
+[
+  {
+    "name": "Notification hub",
+    "steps": [
+      "Run Bonsai 2 locally and test the summary prompt",
+      "Telegram mention and reply alerts",
+      "Outlook email collection",
+      "Daily digest"
+    ]
+  }
+]

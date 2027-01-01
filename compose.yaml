@@ -1,0 +1,22 @@
+name: unified-hub
+services:
+  hub:
+    build: .
+    image: unified-hub
+    container_name: unified-hub
+    # Comes back by itself whenever Docker starts.
+    restart: unless-stopped
+    env_file: .env
+    # Only this computer can open the page.
+    ports:
+      - "127.0.0.1:${HUB_PORT:-8000}:8000"
+    volumes:
+      - hub-data:/data
+    # Lets the container reach Bonsai 2 running on the computer itself.
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+volumes:
+  hub-data:

@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="unified-hub" content="1">
+  <title>Hub</title>
+  <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/app.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body data-view="overview">
+  <svg width="0" height="0" class="sprite" aria-hidden="true">
+    <defs>
+      <g id="i-overview"><path d="M4 4h7v9H4zM13 4h7v5h-7zM13 11h7v9h-7zM4 15h7v5H4z"/></g>
+      <g id="i-mail"><path d="M3.5 6h17v12h-17zM4 6.5l8 6.5 8-6.5"/></g>
+      <g id="i-inbox"><path d="M4 13l2.5-8h11L20 13v6H4zM4 13h5l1.5 2.5h3L15 13h5"/></g>
+      <g id="i-calendar"><path d="M4 6h16v14H4zM4 10.5h16M8.5 3.5V8M15.5 3.5V8"/></g>
+      <g id="i-tasks"><path d="M4 6.5l1.5 1.5L8.5 5M4 13l1.5 1.5 3-3M4 19.5L5.5 21l3-3M12 7h8M12 13.5h8M12 20h8"/></g>
+      <g id="i-study"><path d="M12 6.5C10 5 7 4.5 3.5 4.5v13c3.5 0 6.5 .5 8.5 2 2-1.5 5-2 8.5-2v-13C17 4.5 14 5 12 6.5zM12 6.5v13"/></g>
+      <g id="i-ai"><path d="M7 7h10v10H7zM10 10h4v4h-4zM9.5 3.5V7M14.5 3.5V7M9.5 17v3.5M14.5 17v3.5M3.5 9.5H7M3.5 14.5H7M17 9.5h3.5M17 14.5h3.5"/></g>
+      <g id="i-chat"><path d="M4 5h16v11h-9l-4.5 4v-4H4z"/></g>
+      <g id="i-cleared"><path d="M4 5h16v4H4zM5.5 9v10.5h13V9M10 13h4"/></g>
+      <g id="i-plug"><path d="M9 3.5V8M15 3.5V8M6.5 8h11v3.5a5.5 5.5 0 0 1-11 0zM12 17v4"/></g>
+      <g id="i-bell"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15zM10 20.5h4"/></g>
+      <g id="i-refresh"><path d="M19.5 12a7.5 7.5 0 1 1-2.3-5.4M19.5 3.5V8H15"/></g>
+      <g id="i-check"><path d="M5 12.5l4.5 4.5L19 7.5"/></g>
+      <g id="i-pin"><path d="M7 4h10v16l-5-4-5 4z"/></g>
+      <g id="i-mute"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM16 9.5l5 5M21 9.5l-5 5"/></g>
+      <g id="i-back"><path d="M9 6L4 11l5 5M4 11h10a5 5 0 0 1 0 10h-2"/></g>
+      <g id="i-close"><path d="M6 6l12 12M18 6L6 18"/></g>
+      <g id="i-plus"><path d="M12 5v14M5 12h14"/></g>
+      <g id="i-more"><path d="M4 7h16M4 12h16M4 17h16"/></g>
+    </defs>
+  </svg>
+
+  <aside id="sidebar" aria-label="Sidebar">
+    <div class="brand"><img src="/static/icon.svg" alt="" width="30" height="30"><span>Hub</span>
+      <button type="button" class="icon drawer-close" id="close-drawer" aria-label="Close menu"><svg><use href="#i-close"/></svg></button></div>
+    <nav aria-label="Views" id="nav">
+      <a href="#overview" title="Overview"><svg><use href="#i-overview"/></svg><span>Overview</span></a>
+      <a href="#inbox" title="Inbox"><svg><use href="#i-inbox"/></svg><span>Inbox</span><b id="n-inbox" class="count"></b></a>
+      <a href="#calendar" title="Calendar"><svg><use href="#i-calendar"/></svg><span>Calendar</span><b id="n-calendar" class="count"></b></a>
+      <a href="#tasks" title="Tasks"><svg><use href="#i-tasks"/></svg><span>Tasks</span><b id="n-tasks" class="count"></b></a>
+      <a href="#study" title="Study"><svg><use href="#i-study"/></svg><span>Study</span><b id="n-study" class="count"></b></a>
+      <a href="#ai" title="AI"><svg><use href="#i-ai"/></svg><span>AI</span><b id="n-ai" class="count"></b></a>
+      <a href="#cleared" title="Cleared"><svg><use href="#i-cleared"/></svg><span>Cleared</span></a>
+    </nav>
+    <div class="apps">
+      <div class="apps-head"><h2>Open an app</h2>
+        <button type="button" class="icon" id="add-app" aria-label="Add a shortcut" title="Add a shortcut"><svg><use href="#i-plus"/></svg></button></div>
+      <div id="apps"></div>
+    </div>
+    <div class="side-foot">
+      <button type="button" id="alerts"><svg><use href="#i-bell"/></svg><span>Turn on alerts</span></button>
+      <button type="button" id="open-connections" title="Connections"><svg><use href="#i-plug"/></svg><span>Connections</span><b id="n-conn" class="count"></b></button>
+    </div>
+  </aside>
+  <div id="scrim" hidden></div>
+
+  <div class="page">
+    <header class="top">
+      <div><h1 id="title">Today</h1><p id="headline"></p></div>
+      <p id="clock"></p>
+      <button id="refresh" type="button"><svg aria-hidden="true"><use href="#i-refresh"/></svg><span>Refresh</span></button>
+    </header>
+    <p id="banner" class="banner" role="status" hidden></p>
+
+    <main>
+      <section class="pane inbox" aria-label="Inbox"><div id="inbox"></div></section>
+      <section class="pane calendar" aria-labelledby="h-cal">
+        <div class="head"><h2 id="h-cal">Calendar</h2><span id="cal-range" class="soft"></span></div>
+        <div id="calendar"></div>
+      </section>
+      <section class="pane tasks" aria-labelledby="h-tasks">
+        <div class="head"><h2 id="h-tasks">Tasks</h2></div>
+        <form id="add" class="add" autocomplete="off">
+          <input name="title" aria-label="New task" placeholder="Add a task" maxlength="300" required>
+          <div class="add-more">
+            <input name="project" aria-label="Project" placeholder="Project" list="projects" maxlength="80">
+            <input name="due" aria-label="Due date" type="date">
+            <button class="primary">Add</button>
+          </div>
+          <datalist id="projects"></datalist>
+        </form>
+        <div id="tasks"></div>
+      </section>
+      <section class="pane study" aria-label="Study"><div id="study" class="study-grid">
+        <div class="lessons">
+          <div id="sync" class="sync"></div>
+          <div class="two"><button type="button" id="pick-classes">Choose courses</button><button type="button" id="add-lesson">Add files</button></div>
+          <div id="lessons"></div>
+        </div>
+        <div id="lesson" class="lesson"></div>
+      </div></section>
+      <section class="pane ai" aria-label="AI"><div class="ai-grid">
+        <div class="ai-live"><div class="head"><h2>What the AI is doing</h2><span id="ai-waiting" class="soft"></span></div><div id="ai-now" aria-live="off"></div><div id="ai-past"></div></div>
+        <div class="ai-pick"><div class="head"><h2>Choose your AI</h2></div><div id="ai-jobs"></div>
+          <div class="head second"><h2>Your AIs</h2><button type="button" id="add-ai" class="primary">Add an AI</button></div><div id="ai-list"></div></div>
+      </div></section>
+      <section class="pane cleared" aria-label="Cleared messages"><div id="cleared"></div></section>
+    </main>
+  </div>
+
+  <nav class="tabs" aria-label="Main">
+    <a href="#overview"><svg><use href="#i-overview"/></svg>Overview</a>
+    <a href="#inbox"><svg><use href="#i-inbox"/></svg>Inbox</a>
+    <a href="#calendar"><svg><use href="#i-calendar"/></svg>Calendar</a>
+    <a href="#tasks"><svg><use href="#i-tasks"/></svg>Tasks</a>
+    <a href="#study"><svg><use href="#i-study"/></svg>Study</a>
+    <button type="button" id="open-drawer"><svg><use href="#i-more"/></svg>More</button>
+  </nav>
+
+  <dialog id="connections" aria-labelledby="h-conn">
+    <div class="head"><h2 id="h-conn">Connections</h2><button type="button" data-close>Close</button></div>
+    <div id="conn-list"></div>
+    <div id="mutes"></div>
+  </dialog>
+
+  <dialog id="class-dialog" aria-labelledby="h-class">
+    <form id="class-form">
+      <div class="head"><h2 id="h-class">Choose your courses</h2><button type="button" data-close>Cancel</button></div>
+      <p class="soft">Ticked courses show up in Study and are checked for new lessons. Untick one to hide it. Its lessons and scores are kept.</p>
+      <div id="class-list"></div>
+      <button class="primary">Save</button>
+    </form>
+  </dialog>
+
+  <dialog id="bin-dialog" aria-labelledby="h-bin">
+    <div class="head"><h2 id="h-bin">Removed lessons and courses</h2><button type="button" data-close>Close</button></div>
+    <p class="soft">They stay here until you put them back.</p>
+    <div id="bin-list"></div>
+  </dialog>
+
+  <dialog id="connect-dialog" aria-labelledby="h-connect">
+    <div class="head"><h2 id="h-connect">Connect eLearning</h2><button type="button" data-close>Close</button></div>
+    <p>A small browser extension reads eLearning with your normal sign-in and brings your lessons here.</p>
+    <ol>
+      <li>Open <code>brave://extensions</code> in Brave, <code>chrome://extensions</code> in Chrome, or <code>edge://extensions</code> in Edge.</li>
+      <li>Turn on <strong>Developer mode</strong>.</li>
+      <li>Press <strong>Load unpacked</strong> and pick the <code>extension</code> folder inside your <code>unified-hub</code> folder.</li>
+      <li>Sign in to <a id="school" target="_blank" rel="noopener noreferrer">eLearning</a> in that same browser.</li>
+      <li>Open this dashboard in that browser and press <strong>Check now</strong>.</li>
+    </ol>
+    <p class="soft">It reads only your courses and the lessons shown here. eLearning counts each lesson it fetches as opened by you, so your teacher may see that.</p>
+  </dialog>
+
+  <dialog id="ai-dialog" aria-labelledby="h-ai">
+    <form id="ai-form" autocomplete="off">
+      <div class="head"><h2 id="h-ai">Add an AI</h2><button type="button" data-close>Cancel</button></div>
+      <label id="ai-preset-row">Type<select name="preset"></select></label>
+      <label>Name<input name="name" maxlength="60" required></label>
+      <label>Address<input name="url" maxlength="500" required></label>
+      <label id="ai-key-row">Key<input name="key" type="password" maxlength="1000" autocomplete="off"></label>
+      <p id="ai-key-help" class="soft"></p>
+      <label>Model<input name="model" maxlength="200" list="ai-models" required></label>
+      <datalist id="ai-models"></datalist>
+      <button type="button" id="find-models">Find models</button>
+      <p id="ai-note" class="soft" role="status"></p>
+      <p id="ai-error" class="error" role="alert" hidden></p>
+      <button class="primary">Save</button>
+    </form>
+  </dialog>
+
+  <dialog id="lesson-dialog" aria-labelledby="h-lesson">
+    <form id="lesson-form" autocomplete="off">
+      <div class="head"><h2 id="h-lesson">Add lesson files</h2><button type="button" data-close>Cancel</button></div>
+      <p class="soft">Your AI writes a summary and a quiz for each file.</p>
+      <label>Course<input name="course" maxlength="120" list="class-names" placeholder="Computer Networks" required></label>
+      <datalist id="class-names"></datalist>
+      <label>Files<input name="files" type="file" multiple required accept=".pdf,.pptx,.docx,.html,.htm,.txt,.md"></label>
+      <p class="soft">PDF, PowerPoint, Word or text, up to 60 MB each. You can also drag files onto the Study page.</p>
+      <p id="lesson-error" class="error" role="alert" hidden></p>
+      <button class="primary">Add</button>
+    </form>
+  </dialog>
+
+  <dialog id="app-dialog" aria-labelledby="h-app">
+    <form id="app-form" autocomplete="off">
+      <div class="head"><h2 id="h-app">Add a shortcut</h2><button type="button" data-close>Cancel</button></div>
+      <label>Name<input name="name" maxlength="40" placeholder="GitHub" required></label>
+      <label>Web address<input name="url" maxlength="2000" placeholder="github.com" required></label>
+      <p id="app-error" class="error" role="alert" hidden></p>
+      <button class="primary">Add shortcut</button>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>
